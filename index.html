@@ -64,6 +64,7 @@
         .pos-whatsapp { top: 26%; left: 32%; }
         .pos-insta    { top: 10%; left: 58%; }
         .pos-info     { top: 56%; left: 22%; }
+        .pos-vai      { top: 52%; left: 56%; }
 
         .icon-img {
             font-size: 42px;
@@ -353,6 +354,11 @@
             <div class="icon-label">CHI_SIAMO.TXT</div>
         </div>
 
+        <div class="icon pos-vai" onclick="openWindow('win-vai')">
+            <div class="icon-img">🐴</div>
+            <div class="icon-label">VAAAAAIII.txt</div>
+        </div>
+
     </div>
 
     <!-- FINESTRA 1: PROSSIME USCITE / EVENTBRITE -->
@@ -393,6 +399,22 @@
         </div>
     </div>
 
+    <!-- FINESTRA 3: VAAAAAIII.txt -->
+    <div id="win-vai" class="window">
+        <div class="title-bar">
+            <span>🐴 VAAAAAIII.txt - Blocco note</span>
+            <button class="close-btn" onclick="closeWindow('win-vai')">X</button>
+        </div>
+        <div class="window-body">
+            <div class="window-inset">
+                Lasciati incoraggiare — come direbbe la nostra Giordy
+            </div>
+            <div style="text-align: right;">
+                <button class="btn-95" onclick="closeWindow('win-vai')">OK</button>
+            </div>
+        </div>
+    </div>
+
     <!-- MENU START -->
     <div id="startMenu" class="start-menu">
         <div class="start-sidebar">RCC</div>
@@ -408,6 +430,9 @@
             </a>
             <div class="start-item" onclick="openWindow('win-info'); toggleStartMenu();">
                 <span>📄</span> Chi Siamo
+            </div>
+            <div class="start-item" onclick="openWindow('win-vai'); toggleStartMenu();">
+                <span>🐴</span> VAAAAAIII
             </div>
         </div>
     </div>
