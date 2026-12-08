@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Running Club Casalmaggiore</title>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-desktop: #FF6600;
+            --win-gray: #C0C0C0;
+            --win-dark: #808080;
+            --win-light: #FFFFFF;
+            --win-blue: #000080;
+            --text-color: #000000;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-desktop);
+            font-family: 'VT323', monospace, sans-serif;
+            overflow: hidden;
+            color: var(--text-color);
+        }
+
+        /* Area Desktop con icone sparse */
+        .desktop {
+            width: 100%;
+            height: calc(100% - 40px);
+            position: relative;
+            padding: 20px;
+        }
+
+        .icon {
+            position: absolute;
+            width: 122px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            padding: 8px;
+            border: 1px solid transparent;
+            text-decoration: none;
+            color: white;
+        }
+
+        .icon:hover {
+            background-color: rgba(0, 0, 128, 0.35);
+            border: 1px dotted #FFFFFF;
+        }
+
+        /* Posizioni sparse su desktop */
+        .pos-corsa    { top: 7%;  left: 8%;  }
+        .pos-whatsapp { top: 26%; left: 32%; }
+        .pos-insta    { top: 10%; left: 58%; }
+        .pos-info     { top: 56%; left: 22%; }
+
+        .icon-img {
+            font-size: 42px;
+            margin-bottom: 6px;
+            filter: drop-shadow(2px 2px 0px rgba(0,0,0,0.4));
+        }
+
+        .icon-label {
+            font-size: 18px;
+            line-height: 1.1;
+            background-color: rgba(0, 0, 0, 0.25);
+            padding: 2px 6px;
+            text-shadow: 1px 1px 0px #000;
+            word-break: break-word;
+        }
+
+        /* Finestre stile Windows 95 */
+        .window {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 480px;
+            background-color: var(--win-gray);
+            border-top: 3px solid var(--win-light);
+            border-left: 3px solid var(--win-light);
+            border-right: 3px solid #000000;
+            border-bottom: 3px solid #000000;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.5);
+            display: none;
+            z-index: 100;
+        }
+
+        .window.active {
+            display: block;
+        }
+
+        .title-bar {
+            background: linear-gradient(90deg, #000080, #1084d0);
+            color: white;
+            padding: 4px 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .close-btn {
+            background-color: var(--win-gray);
+            color: black;
+            border-top: 2px solid var(--win-light);
+            border-left: 2px solid var(--win-light);
+            border-right: 2px solid #000;
+            border-bottom: 2px solid #000;
+            font-family: 'VT323', monospace;
+            font-size: 18px;
+            font-weight: bold;
+            width: 24px;
+            height: 22px;
+            line-height: 16px;
+            text-align: center;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .close-btn:active {
+            border-top: 2px solid #000;
+            border-left: 2px solid #000;
+            border-right: 2px solid var(--win-light);
+            border-bottom: 2px solid var(--win-light);
+        }
+
+        .window-body {
+            padding: 18px;
+            font-size: 20px;
+            line-height: 1.4;
+            user-select: text;
+        }
+
+        .window-inset {
+            background-color: #FFFFFF;
+            border-top: 2px solid var(--win-dark);
+            border-left: 2px solid var(--win-dark);
+            border-right: 2px solid var(--win-light);
+            border-bottom: 2px solid var(--win-light);
+            padding: 12px;
+            margin-bottom: 15px;
+        }
+
+        .btn-95 {
+            display: inline-block;
+            background-color: var(--win-gray);
+            color: black;
+            text-decoration: none;
+            padding: 6px 16px;
+            font-size: 20px;
+            border-top: 2px solid var(--win-light);
+            border-left: 2px solid var(--win-light);
+            border-right: 2px solid #000;
+            border-bottom: 2px solid #000;
+            cursor: pointer;
+            margin-top: 5px;
+            text-align: center;
+        }
+
+        .btn-95:active {
+            border-top: 2px solid #000;
+            border-left: 2px solid #000;
+            border-right: 2px solid var(--win-light);
+            border-bottom: 2px solid var(--win-light);
+        }
+
+        /* Barra delle applicazioni in basso */
+        .taskbar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background-color: var(--win-gray);
+            border-top: 3px solid var(--win-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 6px;
+            z-index: 200;
+        }
+
+        .start-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--win-gray);
+            border-top: 2px solid var(--win-light);
+            border-left: 2px solid var(--win-light);
+            border-right: 2px solid #000;
+            border-bottom: 2px solid #000;
+            padding: 2px 10px;
+            height: 30px;
+            font-family: 'VT323', monospace;
+            font-size: 21px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .start-btn:active, .start-btn.open {
+            border-top: 2px solid #000;
+            border-left: 2px solid #000;
+            border-right: 2px solid var(--win-light);
+            border-bottom: 2px solid var(--win-light);
+        }
+
+        .start-emoji {
+            font-size: 19px;
+            line-height: 1;
+        }
+
+        .taskbar-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .version-tag {
+            font-size: 18px;
+            color: #444;
+        }
+
+        .clock {
+            border-top: 2px solid var(--win-dark);
+            border-left: 2px solid var(--win-dark);
+            border-right: 2px solid var(--win-light);
+            border-bottom: 2px solid var(--win-light);
+            padding: 2px 10px;
+            font-size: 19px;
+            background-color: var(--win-gray);
+        }
+
+        /* Menu Start */
+        .start-menu {
+            position: fixed;
+            bottom: 40px;
+            left: 4px;
+            width: 250px;
+            background-color: var(--win-gray);
+            border-top: 3px solid var(--win-light);
+            border-left: 3px solid var(--win-light);
+            border-right: 3px solid #000;
+            border-bottom: 3px solid #000;
+            display: none;
+            z-index: 250;
+        }
+
+        .start-menu.active {
+            display: flex;
+        }
+
+        .start-sidebar {
+            width: 32px;
+            background: linear-gradient(180deg, #000080, #FF6600);
+            color: white;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            text-align: center;
+            font-size: 20px;
+            padding: 8px 0;
+            letter-spacing: 2px;
+        }
+
+        .start-items {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .start-item {
+            padding: 10px 12px;
+            font-size: 20px;
+            color: black;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            border-bottom: 1px solid #999;
+        }
+
+        .start-item:hover {
+            background-color: #000080;
+            color: white;
+        }
+
+        /* Responsive per smartphone: griglia sfalsata ordinata */
+        @media (max-width: 700px) {
+            .desktop {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+                padding: 16px;
+                overflow-y: auto;
+            }
+            .icon {
+                position: static;
+                width: 100%;
+            }
+            .icon:nth-child(even) {
+                transform: translateY(14px);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         CONFIGURAZIONE FACILE: AGGIORNA QUI IL LINK EVENTBRITE OGNI MESE
+         ===================================================================== -->
+    <script>
+        const CONFIG = {
+            linkEventbrite: "https://www.eventbrite.it/e/2004062595170?aff=oddtdtcreator",
+            linkWhatsapp: "https://chat.whatsapp.com/JgE4USidhTlG9z2axP2VeK?s=cl&p=a&iam=2",
+            linkInstagram: "https://www.instagram.com/runningclubcasalmaggiore/"
+        };
+    </script>
+
+    <!-- SCRIVANIA / DESKTOP -->
+    <div class="desktop" onclick="closeStartMenu()">
+
+        <div class="icon pos-corsa" onclick="openWindow('win-uscite')">
+            <div class="icon-img">👟</div>
+            <div class="icon-label">PROSSIMA_CORSA.EXE</div>
+        </div>
+
+        <a id="icon-wa" href="#" target="_blank" class="icon pos-whatsapp">
+            <div class="icon-img">💬</div>
+            <div class="icon-label">WHATSAPP_CLUB.LNK</div>
+        </a>
+
+        <a id="icon-ig" href="#" target="_blank" class="icon pos-insta">
+            <div class="icon-img">📸</div>
+            <div class="icon-label">INSTAGRAM.EXE</div>
+        </a>
+
+        <div class="icon pos-info" onclick="openWindow('win-info')">
+            <div class="icon-img">📄</div>
+            <div class="icon-label">CHI_SIAMO.TXT</div>
+        </div>
+
+    </div>
+
+    <!-- FINESTRA 1: PROSSIME USCITE / EVENTBRITE -->
+    <div id="win-uscite" class="window">
+        <div class="title-bar">
+            <span>👟 PROSSIMA_CORSA.EXE</span>
+            <button class="close-btn" onclick="closeWindow('win-uscite')">X</button>
+        </div>
+        <div class="window-body">
+            <div class="window-inset">
+                <strong>Running Club Casalmaggiore</strong><br><br>
+                I giorni e gli orari dei nostri ritrovi cambiano di mese in mese!<br><br>
+                Clicca sul pulsante qui sotto per vedere il calendario aggiornato su Eventbrite e prenotare il tuo posto gratuitamente.
+            </div>
+            <div style="text-align: center;">
+                <a id="btn-eventbrite" href="#" target="_blank" class="btn-95">
+                    🎟️ VAI AGLI EVENTI DEL MESE
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FINESTRA 2: CHI SIAMO -->
+    <div id="win-info" class="window">
+        <div class="title-bar">
+            <span>📄 CHI_SIAMO.TXT - Blocco note</span>
+            <button class="close-btn" onclick="closeWindow('win-info')">X</button>
+        </div>
+        <div class="window-body">
+            <div class="window-inset">
+                Benvenuti nel <strong>Running Club Casalmaggiore</strong>!<br><br>
+                Corriamo insieme per le vie di Casalmaggiore e lungo l'argine del Po. Che tu sia alle prime armi o stia preparando una maratona, c'è spazio per tutti i passi.<br><br>
+                👉 Entra nel gruppo WhatsApp per restare aggiornato sulle uscite last-minute e seguici su Instagram!
+            </div>
+            <div style="text-align: right;">
+                <button class="btn-95" onclick="closeWindow('win-info')">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MENU START -->
+    <div id="startMenu" class="start-menu">
+        <div class="start-sidebar">RCC</div>
+        <div class="start-items">
+            <div class="start-item" onclick="openWindow('win-uscite'); toggleStartMenu();">
+                <span>👟</span> Prossima Corsa (Eventbrite)
+            </div>
+            <a id="menu-wa" href="#" target="_blank" class="start-item">
+                <span>💬</span> Gruppo WhatsApp
+            </a>
+            <a id="menu-ig" href="#" target="_blank" class="start-item">
+                <span>📸</span> Instagram
+            </a>
+            <div class="start-item" onclick="openWindow('win-info'); toggleStartMenu();">
+                <span>📄</span> Chi Siamo
+            </div>
+        </div>
+    </div>
+
+    <!-- BARRA DELLE APPLICAZIONI IN BASSO -->
+    <div class="taskbar">
+        <button id="startBtn" class="start-btn" onclick="toggleStartMenu(event)">
+            <span class="start-emoji">🥪</span>
+            <span>Start</span>
+        </button>
+        <div class="taskbar-right">
+            <span class="version-tag">RCC v.26041</span>
+            <div id="clock" class="clock">00:00</div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('btn-eventbrite').href = CONFIG.linkEventbrite;
+        document.getElementById('icon-wa').href = CONFIG.linkWhatsapp;
+        document.getElementById('menu-wa').href = CONFIG.linkWhatsapp;
+        document.getElementById('icon-ig').href = CONFIG.linkInstagram;
+        document.getElementById('menu-ig').href = CONFIG.linkInstagram;
+
+        function openWindow(id) {
+            closeAllWindows();
+            document.getElementById(id).classList.add('active');
+        }
+
+        function closeWindow(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        function closeAllWindows() {
+            document.querySelectorAll('.window').forEach(w => w.classList.remove('active'));
+        }
+
+        function toggleStartMenu(e) {
+            if (e) e.stopPropagation();
+            const menu = document.getElementById('startMenu');
+            const btn = document.getElementById('startBtn');
+            menu.classList.toggle('active');
+            btn.classList.toggle('open');
+        }
+
+        function closeStartMenu() {
+            document.getElementById('startMenu').classList.remove('active');
+            document.getElementById('startBtn').classList.remove('open');
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('clock').textContent = `${hours}:${minutes}`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>
