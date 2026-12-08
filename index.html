@@ -18,7 +18,6 @@
         * {
             box-sizing: border-box;
             user-select: none;
-            -webkit-tap-highlight-color: transparent;
         }
 
         body, html {
@@ -42,28 +41,22 @@
 
         .icon {
             position: absolute;
-            width: auto;
-            max-width: 120px;
-            display: inline-flex;
+            width: 122px;
+            display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
             cursor: pointer;
-            padding: 3px 4px;
+            padding: 8px;
             border: 1px solid transparent;
             text-decoration: none;
             color: white;
         }
 
-        .icon:hover, .icon:focus {
-            outline: none;
-            background-color: transparent;
-            border: 1px dotted rgba(255, 255, 255, 0.75);
-        }
-
-        .icon:active .icon-label {
-            background-color: var(--win-blue);
+        .icon:hover {
+            background-color: rgba(0, 0, 128, 0.35);
+            border: 1px dotted #FFFFFF;
         }
 
         /* Posizioni sparse su desktop */
@@ -73,40 +66,18 @@
         .pos-info     { top: 56%; left: 22%; }
 
         .icon-img {
-            font-size: 40px;
-            line-height: 1;
-            margin-bottom: 5px;
+            font-size: 42px;
+            margin-bottom: 6px;
             filter: drop-shadow(2px 2px 0px rgba(0,0,0,0.4));
-            position: relative;
-        }
-
-        /* Effetto scarpa fiammante */
-        .shoe-flame {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-
-        .shoe-flame .flame {
-            font-size: 24px;
-            margin-right: -8px;
-            margin-top: -6px;
-            z-index: 1;
-        }
-
-        .shoe-flame .shoe {
-            font-size: 40px;
-            z-index: 2;
         }
 
         .icon-label {
-            font-size: 17px;
-            line-height: 1.05;
+            font-size: 18px;
+            line-height: 1.1;
             background-color: rgba(0, 0, 0, 0.25);
-            padding: 1px 5px;
+            padding: 2px 6px;
             text-shadow: 1px 1px 0px #000;
-            white-space: nowrap;
+            word-break: break-word;
         }
 
         /* Finestre stile Windows 95 */
@@ -332,18 +303,16 @@
             .desktop {
                 display: grid;
                 grid-template-columns: repeat(2, 1fr);
-                justify-items: center;
-                align-content: start;
-                gap: 24px 14px;
-                padding: 24px 16px;
+                gap: 14px;
+                padding: 16px;
                 overflow-y: auto;
             }
             .icon {
                 position: static;
-                width: auto;
+                width: 100%;
             }
             .icon:nth-child(even) {
-                transform: translateY(16px);
+                transform: translateY(14px);
             }
         }
     </style>
@@ -365,9 +334,7 @@
     <div class="desktop" onclick="closeStartMenu()">
 
         <div class="icon pos-corsa" onclick="openWindow('win-uscite')">
-            <div class="icon-img shoe-flame">
-                <span class="flame">🔥</span><span class="shoe">👟</span>
-            </div>
+            <div class="icon-img">👟</div>
             <div class="icon-label">PROSSIMA_CORSA.EXE</div>
         </div>
 
@@ -391,7 +358,7 @@
     <!-- FINESTRA 1: PROSSIME USCITE / EVENTBRITE -->
     <div id="win-uscite" class="window">
         <div class="title-bar">
-            <span>🔥👟 PROSSIMA_CORSA.EXE</span>
+            <span>👟 PROSSIMA_CORSA.EXE</span>
             <button class="close-btn" onclick="closeWindow('win-uscite')">X</button>
         </div>
         <div class="window-body">
@@ -431,7 +398,7 @@
         <div class="start-sidebar">RCC</div>
         <div class="start-items">
             <div class="start-item" onclick="openWindow('win-uscite'); toggleStartMenu();">
-                <span>🔥👟</span> Prossima Corsa (Eventbrite)
+                <span>👟</span> Prossima Corsa (Eventbrite)
             </div>
             <a id="menu-wa" href="#" target="_blank" class="start-item">
                 <span>💬</span> Gruppo WhatsApp
