@@ -65,6 +65,7 @@
         .pos-insta    { top: 10%; left: 58%; }
         .pos-info     { top: 56%; left: 22%; }
         .pos-vai      { top: 52%; left: 56%; }
+        .pos-sostieni { top: 28%; left: 76%; }
 
         .icon-img {
             font-size: 42px;
@@ -336,22 +337,22 @@
 
         <div class="icon pos-corsa" onclick="openWindow('win-uscite')">
             <div class="icon-img">👟</div>
-            <div class="icon-label">PROSSIMA_CORSA.EXE</div>
+            <div class="icon-label">PROSSIMA_CORSA.exe</div>
         </div>
 
         <a id="icon-wa" href="#" target="_blank" class="icon pos-whatsapp">
             <div class="icon-img">💬</div>
-            <div class="icon-label">WHATSAPP_CLUB.LNK</div>
+            <div class="icon-label">WHATSAPP_CLUB.lnk</div>
         </a>
 
         <a id="icon-ig" href="#" target="_blank" class="icon pos-insta">
             <div class="icon-img">📸</div>
-            <div class="icon-label">INSTAGRAM.EXE</div>
+            <div class="icon-label">INSTAGRAM.exe</div>
         </a>
 
         <div class="icon pos-info" onclick="openWindow('win-info')">
             <div class="icon-img">📄</div>
-            <div class="icon-label">CHI_SIAMO.TXT</div>
+            <div class="icon-label">CHI_SIAMO.txt</div>
         </div>
 
         <div class="icon pos-vai" onclick="openWindow('win-vai')">
@@ -359,12 +360,17 @@
             <div class="icon-label">VAAAAAIII.txt</div>
         </div>
 
+        <div class="icon pos-sostieni" onclick="openWindow('win-sostieni')">
+            <div class="icon-img">💸</div>
+            <div class="icon-label">SOSTIENICI.exe</div>
+        </div>
+
     </div>
 
     <!-- FINESTRA 1: PROSSIME USCITE / EVENTBRITE -->
     <div id="win-uscite" class="window">
         <div class="title-bar">
-            <span>👟 PROSSIMA_CORSA.EXE</span>
+            <span>👟 PROSSIMA_CORSA.exe</span>
             <button class="close-btn" onclick="closeWindow('win-uscite')">X</button>
         </div>
         <div class="window-body">
@@ -384,7 +390,7 @@
     <!-- FINESTRA 2: CHI SIAMO -->
     <div id="win-info" class="window">
         <div class="title-bar">
-            <span>📄 CHI_SIAMO.TXT - Blocco note</span>
+            <span>📄 CHI_SIAMO.txt - Blocco note</span>
             <button class="close-btn" onclick="closeWindow('win-info')">X</button>
         </div>
         <div class="window-body">
@@ -407,10 +413,26 @@
         </div>
         <div class="window-body">
             <div class="window-inset">
-                Lasciati incoraggiare — come direbbe la nostra Giordy
+                Lasciati incoraggiare — come direbbe la nostra Giorgi
             </div>
             <div style="text-align: right;">
                 <button class="btn-95" onclick="closeWindow('win-vai')">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FINESTRA 4: SOSTIENICI.exe -->
+    <div id="win-sostieni" class="window">
+        <div class="title-bar">
+            <span>💸 SOSTIENICI.exe</span>
+            <button class="close-btn" onclick="closeWindow('win-sostieni')">X</button>
+        </div>
+        <div class="window-body">
+            <div class="window-inset">
+                Siamo poveri, devi darci 2 milioni di euro cash
+            </div>
+            <div style="text-align: right;">
+                <button class="btn-95" onclick="closeWindow('win-sostieni')">OK</button>
             </div>
         </div>
     </div>
@@ -433,6 +455,9 @@
             </div>
             <div class="start-item" onclick="openWindow('win-vai'); toggleStartMenu();">
                 <span>🐴</span> VAAAAAIII
+            </div>
+            <div class="start-item" onclick="openWindow('win-sostieni'); toggleStartMenu();">
+                <span>💸</span> Sostienici
             </div>
         </div>
     </div>
